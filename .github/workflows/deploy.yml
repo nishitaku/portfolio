@@ -20,6 +20,12 @@ jobs:
     steps:
       - name: Checkout your repository using git
         uses: actions/checkout@v4.1.7
+      - name: Restore and save external posts
+        uses: actions/cache@v4
+        with:
+          path: .cache/external-posts
+          key: external-posts-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: external-posts-v1-
       - name: Install, build, and upload your site
         uses: withastro/action@v3.0.0
         # with:
