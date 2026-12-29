@@ -15,9 +15,11 @@ const active = Astro.url.pathname.replace('/portfolio', '.');
 >
   <div class="navbar">
     <div class="navbar-start">
-      <div class="dropdown">
-        <div tabindex="0" role="button" class="btn btn-ghost sm:hidden">
+      <details class="dropdown sm:hidden">
+        <summary class="btn btn-ghost">
+          <span class="sr-only">メニュー</span>
           <svg
+            aria-hidden="true"
             xmlns="http://www.w3.org/2000/svg"
             class="h-5 w-5"
             fill="none"
@@ -30,9 +32,8 @@ const active = Astro.url.pathname.replace('/portfolio', '.');
               stroke-width="2"
               d="M4 6h16M4 12h8m-8 6h16"></path>
           </svg>
-        </div>
+        </summary>
         <ul
-          tabindex="0"
           class="menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 w-52 p-2 shadow"
         >
           {
@@ -48,7 +49,7 @@ const active = Astro.url.pathname.replace('/portfolio', '.');
             ))
           }
         </ul>
-      </div>
+      </details>
       <div class="hidden sm:flex">
         <a href="./">
           <div
@@ -103,6 +104,7 @@ const active = Astro.url.pathname.replace('/portfolio', '.');
     <div class="navbar-end">
       <label class="flex cursor-pointer gap-2">
         <svg
+          aria-hidden="true"
           xmlns="http://www.w3.org/2000/svg"
           width="20"
           height="20"
@@ -121,10 +123,12 @@ const active = Astro.url.pathname.replace('/portfolio', '.');
         <input
           transition:persist
           type="checkbox"
+          aria-label="ダークモード"
           value="night"
           class="toggle theme-controller"
         />
         <svg
+          aria-hidden="true"
           xmlns="http://www.w3.org/2000/svg"
           width="20"
           height="20"
