@@ -10,27 +10,35 @@ export interface Props {
 }
 
 const { title, description, image = './default.jpeg' } = Astro.props;
-const ogpImage = new URL(
-  `social/ogp/${image}`,
-  new URL(import.meta.env.BASE_URL, Astro.url.origin),
-);
+const baseUrl = new URL(import.meta.env.BASE_URL, Astro.url.origin);
+const ogpImage = new URL(`social/ogp/${image}`, baseUrl);
 ---
 
 <!-- Global Metadata -->
 <base href={import.meta.env.BASE_URL} />
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<link rel="shortcut icon" href="/favicon.ico" />
+<link rel="shortcut icon" href={new URL('favicon.ico', baseUrl)} />
 <link
   rel="icon"
   type="image/png"
   sizes="512x512"
-  href="/android-chrome-512x512.png"
+  href={new URL('android-chrome-512x512.png', baseUrl)}
 />
-<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
-<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-<link rel="sitemap" href="/sitemap-index.xml" />
+<link
+  rel="icon"
+  type="image/png"
+  sizes="16x16"
+  href={new URL('favicon-16x16.png', baseUrl)}
+/>
+<link
+  rel="icon"
+  type="image/png"
+  sizes="32x32"
+  href={new URL('favicon-32x32.png', baseUrl)}
+/>
+<link rel="apple-touch-icon" href={new URL('apple-touch-icon.png', baseUrl)} />
+<link rel="sitemap" href={new URL('sitemap-index.xml', baseUrl)} />
 <meta name="generator" content={Astro.generator} />
 
 <!-- Primary Meta Tags -->
