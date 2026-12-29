@@ -1,6 +1,7 @@
 ---
 title: |
   アクセシビリティカンファレンス名古屋に参加してきた #nagoya_a11yconf
+description: アクセシビリティカンファレンス名古屋への参加レポートです。音声認識システムYYSystemやインクルーシブデザイン、WCAGに沿った配色改善など、聴講したセッションの学びをまとめました。
 pubDate: 2024-09-24T00:38:46.721Z
 heroImage: accessibility-conference-in-nagoya.png
 tags:

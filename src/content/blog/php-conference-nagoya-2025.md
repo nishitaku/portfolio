@@ -1,6 +1,7 @@
 ---
 title: |
   PHPカンファレンス名古屋2025に参加してきた #phpcon_nagoya
+description: PHPカンファレンス名古屋2025の参加レポートです。フロントエンドエンジニアの視点から、テスト・設計原則・アーキテクチャを中心に聴講したセッションの感想をまとめました。
 pubDate: 2025-02-25T01:33:59.339Z
 heroImage: php-conference-nagoya-2025.png
 tags:

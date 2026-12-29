@@ -1,5 +1,6 @@
 ---
 title: Angular をアップデートしたら iOS16 で動かなくなった話
+description: Angularをv15からv17に上げたところ、iOS16で画面が表示されなくなった不具合の原因と対応です。Browserslistのデフォルト設定とサポートブラウザの指定方法を解説します。
 pubDate: 2025-01-07T23:59:42.808Z
 heroImage: angular-update-causes-issue-on-ios16.png
 tags:
