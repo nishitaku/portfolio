@@ -1,6 +1,4 @@
 ---
-import { Image } from 'astro:assets';
-import signalsCover from '../images/signals-deep-dive.jpg';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
 const talks = [
@@ -8,7 +6,7 @@ const talks = [
     title: 'Signals Deep Dive',
     event: 'フロントエンド・PHPカンファレンス北海道 2026',
     published: '2026-06-05',
-    cover: signalsCover,
+    cover: 'https://bcdn.docswell.com/page/YJ9PRM1W73.jpg?width=480',
     url: 'https://www.docswell.com/s/nishitaku/53JE21-frontend_phpcon_do',
   },
 ];
@@ -27,9 +25,12 @@ talks.sort((a, b) => b.published.localeCompare(a.published));
             rel="noopener noreferrer"
             class="group card border-neutral-content focus-visible:outline-primary gap-4 border p-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-solid sm:flex-row sm:items-center sm:gap-6"
           >
-            <Image
+            <img
               src={cover}
               alt=""
+              width="480"
+              height="270"
+              loading="lazy"
               class="aspect-video w-full rounded-lg object-contain sm:w-2/5"
             />
             <div class="min-w-0 space-y-2 break-words">
