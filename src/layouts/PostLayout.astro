@@ -11,7 +11,7 @@ dayjs.extend(localizedFormat);
 ---
 
 <BaseLayout title={title} image={heroImage}>
-  <main class="md:flex md:justify-center">
+  <div class="md:flex md:justify-center">
     <article class="prose">
       {
         updatedDate ? (
@@ -27,7 +27,7 @@ dayjs.extend(localizedFormat);
           </time>
         )
       }
-      <h2 class="mt-0 mb-0 text-3xl font-bold">{title}</h2>
+      <h1 class="mt-0 mb-0 text-3xl font-bold">{title}</h1>
       <div class="mt-2 flex flex-wrap gap-2">
         {
           tags &&
@@ -39,5 +39,5 @@ dayjs.extend(localizedFormat);
       <div class="divider my-2"></div>
       <slot />
     </article>
-  </main>
+  </div>
 </BaseLayout>
