@@ -1,5 +1,6 @@
 ---
 title: Astro v5 Content Layer でZennとQiitaの記事を表示する
+description: Astro v5のContent Layer APIでカスタムLoaderを自作し、ZennとQiitaに投稿した記事をブログ一覧に表示する方法を解説します。各APIの仕様調査から実装までをまとめました。
 pubDate: 2025-06-30T00:35:50.168Z
 tags:
   - astro

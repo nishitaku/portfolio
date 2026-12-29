@@ -1,5 +1,6 @@
 ---
 title: daisyUI v5 (TailwindCSS v4) にアップデートしたときのメモ
+description: AstroプロジェクトでdaisyUIをv5、TailwindCSSをv4にアップデートした際のメモです。@astrojs/tailwindから@tailwindcss/viteへの移行など、対応内容をまとめました。
 pubDate: 2025-06-26T23:38:54.116Z
 tags:
   - astro

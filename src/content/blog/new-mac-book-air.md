@@ -1,5 +1,6 @@
 ---
 title: とあるフロントエンドエンジニアの開発環境（アプリ編）
+description: MacBook Air M3を購入して構築した、フロントエンドエンジニアの開発環境を紹介します。機種を選んだ理由と、Homebrewでインストールしたアプリケーションをまとめました。
 pubDate: 2024-12-22T04:32:47.032Z
 heroImage: new-mac-book-air.png
 tags:

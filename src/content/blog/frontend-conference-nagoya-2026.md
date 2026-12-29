@@ -1,6 +1,7 @@
 ---
 title: |
   フロントエンドカンファレンス名古屋2026に参加してきた #fec_nagoya
+description: フロントエンドカンファレンス名古屋2026の参加レポートです。デザインと実装の境界をテーマにした基調講演や、AI時代のWebインターフェース設計など、聴講したセッションの感想をまとめました。
 pubDate: 2026-05-11T23:31:04.061Z
 heroImage: frontend-conference-nagoya-2026.png
 tags:

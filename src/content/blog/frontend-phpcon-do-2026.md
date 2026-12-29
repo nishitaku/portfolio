@@ -1,6 +1,7 @@
 ---
 title: |
   フロントエンド・PHPカンファレンス北海道2026で初登壇してきた #frontend_phpcon_do
+description: フロントエンド・PHPカンファレンス北海道2026での初登壇を振り返ります。登壇直前の機材チェックや15分間の発表、参加したセッションの感想をまとめました。
 pubDate: 2026-06-18T15:41:10.272Z
 heroImage: frontend-phpcon-do-2026.png
 tags:
