@@ -20,6 +20,19 @@ jobs:
     steps:
       - name: Checkout your repository using git
         uses: actions/checkout@v4.1.7
+      # Zenn・Qiitaの記事データ（src/externalPosts.ts が書き出す）を実行間で引き継ぐ。
+      # ランナーは毎回使い捨てのため、GitHub Actionsのキャッシュストレージに保存する。
+      # - ジョブ開始時: restore-keys に前方一致する最新のキャッシュを復元する
+      # - ジョブ成功時: post処理で .cache/external-posts を新しいキーで保存する
+      #   （同じキーは上書きできないため、run_id と run_attempt でキーを毎回変える）
+      # 7日間アクセスがないキャッシュはGitHubに削除される。
+      # 保存形式を変えるときは v1 を上げて古いキャッシュを無効にする。
+      - name: Restore and save external posts
+        uses: actions/cache@v4
+        with:
+          path: .cache/external-posts
+          key: external-posts-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: external-posts-v1-
       - name: Install, build, and upload your site
         uses: withastro/action@v3.0.0
         # with:
