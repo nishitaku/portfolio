@@ -26,8 +26,16 @@ const qiita = z.array(
   }),
 );
 
+// 取得に成功したデータの保存先。
+// CIでは .github/workflows/deploy.yml の actions/cache がこのディレクトリを
+// ビルドの前に復元し、ジョブ終了後に保存するので、次回のビルドに引き継がれる。
 const cacheDir = '.cache/external-posts';
 
+// 外部APIから記事を取得する。ビルド時（Content Layerの同期時）にだけ呼ばれる。
+// 1. 10秒のタイムアウト付きで取得し、HTTPステータスとスキーマを検証する
+// 2. 失敗したら、前回成功時のキャッシュを検証してから返す
+// 3. キャッシュも使えなければ undefined を返す（そのサービスの記事は0件になる）
+// 4. 成功したら、検証済みのデータ（スキーマにある項目だけ）でキャッシュを更新する
 async function fetchFeed<T>(
   source: string,
   url: string,
@@ -41,6 +49,7 @@ async function fetchFeed<T>(
     feed = schema.parse(await response.json());
   } catch (error) {
     console.warn(`[${source}] Fetch failed, trying cached posts:`, error);
+    // キャッシュの中身が壊れていたり古い形式だったりする場合に備え、ここでも検証する
     try {
       return schema.parse(JSON.parse(await readFile(file, 'utf8')));
     } catch (cacheError) {
@@ -49,6 +58,8 @@ async function fetchFeed<T>(
     }
   }
 
+  // 書き込み途中で止まっても壊れたファイルが残らないよう、一時ファイルに書いてから rename で置き換える。
+  // 保存に失敗しても、取得したデータでビルドは続ける。
   try {
     await mkdir(cacheDir, { recursive: true });
     const temp = `${file}.${process.pid}.tmp`;
