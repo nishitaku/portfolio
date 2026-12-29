@@ -1,0 +1,52 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const talks = [
+  {
+    title: 'Signals Deep Dive',
+    event: 'フロントエンド・PHPカンファレンス北海道 2026',
+    published: '2026-06-05',
+    cover: 'https://bcdn.docswell.com/page/YJ9PRM1W73.jpg?width=480',
+    url: 'https://www.docswell.com/s/nishitaku/53JE21-frontend_phpcon_do',
+  },
+];
+talks.sort((a, b) => b.published.localeCompare(a.published));
+---
+
+<BaseLayout title="Talks" description="nishitaku の登壇資料一覧">
+  <h1 class="text-3xl font-bold md:text-4xl lg:text-5xl">Talks</h1>
+  <ul class="mt-12 grid gap-4">
+    {
+      talks.map(({ title, event, published, cover, url }) => (
+        <li>
+          <a
+            href={url}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="group card border-neutral-content focus-visible:outline-primary gap-4 border p-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-solid sm:flex-row sm:items-center sm:gap-6"
+          >
+            <img
+              src={cover}
+              alt=""
+              width="480"
+              height="270"
+              loading="lazy"
+              class="aspect-video w-full rounded-lg object-contain sm:w-2/5"
+            />
+            <div class="min-w-0 space-y-2 break-words">
+              <time datetime={published} class="text-base-content/70 text-sm">
+                {new Date(published).toLocaleDateString('ja-JP', {
+                  timeZone: 'UTC',
+                })}{' '}
+                公開
+              </time>
+              <h2 class="group-hover:link text-xl font-bold">{title}</h2>
+              <p class="text-sm">{event}</p>
+              <span class="sr-only">新しいタブで開きます</span>
+            </div>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</BaseLayout>
