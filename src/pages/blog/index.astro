@@ -9,6 +9,21 @@ const qiitaPosts = await getCollection('qiita');
 
 const allPosts = [...blogPosts, ...zennPosts, ...qiitaPosts];
 allPosts.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+
+const tagCounts = new Map<string, number>();
+for (const post of allPosts) {
+  for (const tag of new Set(post.data.tags)) {
+    if (tag) tagCounts.set(tag, (tagCounts.get(tag) ?? 0) + 1);
+  }
+}
+const filters = [
+  { tag: '', label: 'すべて', count: allPosts.length },
+  ...Array.from(tagCounts, ([tag, count]) => ({
+    tag,
+    label: '#' + tag,
+    count,
+  })),
+];
 ---
 
 <BaseLayout title="Blog">
@@ -17,18 +32,43 @@ allPosts.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
   </div>
 
   <section class="mt-12">
+    <fieldset id="tag-filter" hidden>
+      <legend class="sr-only">タグで絞り込み</legend>
+      <div class="mb-6 flex flex-wrap gap-2">
+        {
+          filters.map(({ tag, label, count }) => (
+            <label class="btn btn-sm has-checked:btn-primary has-focus-visible:outline-base-content rounded-full has-focus-visible:outline-2 has-focus-visible:outline-offset-2">
+              <input
+                class="sr-only"
+                type="radio"
+                name="blog-tag"
+                value={tag}
+                checked={tag === ''}
+              />
+              {label} ({count})
+            </label>
+          ))
+        }
+      </div>
+    </fieldset>
     <div class="grid gap-4">
       {
         allPosts.map((post) => (
-          <HorizontalCard
-            title={post.data.title}
-            url={post.data.link || './blog/' + post.id}
-            target={post.data.link ? '_blank' : '_self'}
-            tags={post.data.tags}
-            pubDate={post.data.pubDate}
-          />
+          <div data-tags={JSON.stringify(post.data.tags ?? [])}>
+            <HorizontalCard
+              title={post.data.title}
+              url={post.data.link || './blog/' + post.id}
+              target={post.data.link ? '_blank' : '_self'}
+              tags={post.data.tags}
+              pubDate={post.data.pubDate}
+            />
+          </div>
         ))
       }
     </div>
   </section>
 </BaseLayout>
+
+<script>
+  import '../../scripts/blogTagFilter';
+</script>
