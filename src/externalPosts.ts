@@ -1,5 +1,5 @@
 import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
-import { z } from 'astro:content';
+import { z } from 'astro/zod';
 
 const date = z.string().datetime({ offset: true });
 const article = z.object({
